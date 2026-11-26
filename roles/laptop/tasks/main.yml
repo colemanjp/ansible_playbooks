@@ -1,3 +1,14 @@
+- name: Add Claude Code Repo
+  become: yes
+  yum_repository:
+    name: claude-code
+    description: Claude Code
+    baseurl: https://downloads.claude.ai/claude-code/rpm/stable
+    gpgkey: https://downloads.claude.ai/keys/claude-code.asc
+    gpgcheck: 1
+    enabled: 1
+  when: ansible_facts['distribution'] == 'Fedora'
+
 - name: Add GitHub CLI Repo
   become: yes
   yum_repository:
@@ -213,6 +224,10 @@
     - libadwaita-devel
     - gtk4-layer-shell-devel
     - minisign
+    - claude-code
+    - xeyes
+    - xwininfo
+    - xdotool
     state: installed
     disable_excludes: main
   when: ansible_distribution == 'Fedora'
