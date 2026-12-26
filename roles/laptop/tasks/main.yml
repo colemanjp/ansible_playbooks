@@ -249,6 +249,8 @@
   when: ansible_distribution == 'Fedora'
 
 - name: Install multiple tools with go install
+  environment:
+    GOTOOLCHAIN: auto
   become_user: "{{ myuser }}"
   become: true
   loop:
@@ -286,6 +288,7 @@
     - { id: net.xmind.XMind, label: XMind }
     - { id: com.collaboraoffice.Office, label: Collabora Office }
     - { id: rocks.koreader.KOReader, label: KOReader }
+    - { id: org.cryptomator.Cryptomator, label: Cryptomator }
   loop_control:
     label: "{{ item.label }}"
   when: ansible_facts['distribution'] == 'Fedora'
