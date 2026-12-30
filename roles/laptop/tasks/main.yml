@@ -366,6 +366,13 @@
     owner=0 group=0 mode=0444
   when: ansible_distribution == 'Fedora'
 
+- name: Set udev rules for m-flasher
+  template: src=etc/udev/rules.d/70-m-flasher.rules
+    dest=/etc/udev/rules.d/70-m-flasher.rules
+    backup=no
+    owner=0 group=0 mode=0444
+  when: ansible_facts['distribution'] == 'Fedora'
+
 - name: Manage dnf.conf
   template: src=etc/dnf/dnf.conf
     dest=/etc/dnf/dnf.conf
